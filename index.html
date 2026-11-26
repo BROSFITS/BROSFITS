@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>BROSFIT — Everyday Streetwear</title>
+<style>
+:root{--bg:#f6f5f1;--ink:#151515;--muted:#777;--accent:#c7ff3d;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#111;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--accent)}
+nav a{color:#fff;text-decoration:none;margin-left:24px;font-size:13px;font-weight:700}
+.hero{background:#111;color:white;padding:78px 7% 88px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(42px,7vw,78px);line-height:.96;margin:18px 0;letter-spacing:-3px}
+.hero p{color:#c8c8c8;max-width:460px;line-height:1.7}
+.cta{display:inline-block;margin-top:18px;background:var(--accent);color:#111;text-decoration:none;padding:15px 24px;border-radius:3px;font-weight:900}
+.hero-art{min-height:310px;border:1px solid #444;background:linear-gradient(135deg,#262626,#090909);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art:before{content:"B";font-size:290px;font-weight:900;color:#ffffff0c;position:absolute}
+.art-text{font-size:clamp(25px,4vw,45px);font-weight:900;letter-spacing:5px;z-index:1;text-align:center}.art-text small{display:block;color:var(--accent);font-size:12px;letter-spacing:4px;margin-top:12px}
+.section{padding:65px 7%}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}
+h2{font-size:34px;margin:0;letter-spacing:-1px}.sub{color:var(--muted);font-size:14px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{background:var(--card);padding:12px;border:1px solid #e8e6df}
+.product-art{height:230px;background:#e9e8e2;display:flex;align-items:center;justify-content:center;position:relative}
+.product-art.dark{background:#202020;color:white}.product-art.green{background:#d9e5c7}
+.garment{font-size:82px;filter:grayscale(1)}
+.tag{position:absolute;top:12px;left:12px;background:var(--accent);font-size:10px;font-weight:900;padding:6px 8px}
+.product h3{margin:16px 4px 6px;font-size:18px}.product p{margin:0 4px;color:var(--muted);font-size:13px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 4px}
+.price{font-size:20px;font-weight:900}
+.add{border:0;background:#111;color:white;padding:10px 13px;font-weight:800;cursor:pointer}
+.add:hover{background:#444}
+.about{background:#e9e8e2;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about strong{font-size:clamp(28px,4vw,46px);line-height:1.1}
+.about p{color:#555;line-height:1.8}
+footer{background:#111;color:white;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#aaa;font-size:13px}.cartbar{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#111;border:0;padding:15px 20px;font-weight:900;box-shadow:0 5px 22px #0003;cursor:pointer;z-index:6}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}.panel{background:white;width:min(500px,100%);padding:25px;max-height:90vh;overflow:auto}
+.panel h2{font-size:25px}.close{float:right;border:0;background:none;font-size:25px;cursor:pointer}
+input,select{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;font:inherit}
+.checkout{width:100%;background:#111;color:white;border:0;padding:15px;font-weight:900;cursor:pointer}
+.cartline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+@media(max-width:720px){header{padding:0 5%;height:64px}nav a{margin-left:12px;font-size:11px}.hero{grid-template-columns:1fr;padding:55px 6%}.hero-art{min-height:210px}.section{padding:48px 6%}.products{grid-template-columns:1fr 1fr;gap:12px}.product-art{height:170px}.garment{font-size:62px}.about{grid-template-columns:1fr}.section-head{display:block}.sub{margin-top:8px}}
+@media(max-width:430px){.products{grid-template-columns:1fr 1fr}.product-art{height:145px}.product h3{font-size:15px}.price{font-size:17px}.add{padding:9px;font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="logo">BROS<span>FIT</span></div><nav><a href="#shop">SHOP</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav></header>
+<section class="hero">
+ <div><div class="eyebrow">STYLE THAT MOVES WITH YOU</div><h1>OWN YOUR<br>EVERYDAY.</h1><p>Fresh everyday fits. Easy ordering. Discover your next favourite look with Brosfit.</p><a class="cta" href="#shop">SHOP COLLECTION&nbsp; ↓</a></div>
+ <div class="hero-art"><div class="art-text">BROS FIT<small>BUILT FOR YOUR STYLE</small></div></div>
+</section>
+<section class="section" id="shop">
+ <div class="section-head"><div><div class="eyebrow" style="color:#555">THE COLLECTION</div><h2>Shop the drop.</h2></div><div class="sub">Choose your style and order directly on WhatsApp.</div></div>
+ <div class="products">
+  <article class="product"><div class="product-art"><span class="tag">BESTSELLER</span><span class="garment">👕</span></div><h3>Classic T-Shirt</h3><p>Everyday comfort · Sizes M, L, XL</p><div class="price-row"><span class="price">₹499</span><button class="add" onclick="add('Classic T-Shirt',499)">ADD +</button></div></article>
+  <article class="product"><div class="product-art dark"><span class="garment">👔</span></div><h3>Casual Shirt</h3><p>Easy style · Sizes M, L, XL</p><div class="price-row"><span class="price">₹699</span><button class="add" onclick="add('Casual Shirt',699)">ADD +</button></div></article>
+  <article class="product"><div class="product-art green"><span class="tag">NEW</span><span class="garment">🧥</span></div><h3>Hoodie</h3><p>Street-ready comfort · Sizes M, L, XL</p><div class="price-row"><span class="price">₹699</span><button class="add" onclick="add('Hoodie',699)">ADD +</button></div></article>
+ </div>
+</section>
+<section class="section about" id="about"><div><div class="eyebrow" style="color:#555">THE BROS FIT PROMISE</div><strong>Good fits.<br>Fair prices.<br>No fuss.</strong></div><p>Brosfit is all about making everyday clothing simple. Browse the collection, add your picks to the cart, and send your order through WhatsApp. We’ll confirm availability and delivery details with you directly.</p></section>
+<footer id="contact"><div><div class="logo">BROS<span>FIT</span></div><p>Everyday streetwear. Made simple.</p></div><div><strong>CONTACT & ORDERS</strong><p>Order support on WhatsApp</p><p>© <span id="year"></span> Brosfit</p></div></footer>
+<button class="cartbar" onclick="showCart()">CART (<span id="count">0</span>) · ₹<span id="total">0</span></button>
+<div class="overlay" id="overlay"><div class="panel"><button class="close" onclick="hideCart()">×</button><h2>Your cart</h2><div id="items"></div><p><strong>Total: ₹<span id="grand">0</span></strong></p><label>Your name</label><input id="customer" placeholder="Enter your name"><label>Delivery area in Bengaluru</label><input id="area" placeholder="Your area / pincode"><label>Size</label><select id="size"><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select><button class="checkout" onclick="orderNow()">ORDER ON WHATSAPP</button><p class="sub">Your WhatsApp message will include your cart and details. Order is confirmed after the seller replies.</p></div></div>
+<script>
+const WHATSAPP_NUMBER="918123054316"; // Update this if your order number changes.
+let cart=[];
+function add(name,price){let found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,qty:1});update();document.querySelector('.cartbar').textContent=`CART (${cart.reduce((s,x)=>s+x.qty,0)}) · ₹${cart.reduce((s,x)=>s+x.price*x.qty,0)}`;}
+function update(){let count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById('count').textContent=count;document.getElementById('total').textContent=total;document.getElementById('grand').textContent=total;document.getElementById('items').innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span>${x.name} × ${x.qty}</span><strong>₹${x.price*x.qty}</strong></div>`).join(''):'<p>Your cart is empty.</p>';}
+function showCart(){document.getElementById('overlay').style.display='flex';update()}function hideCart(){document.getElementById('overlay').style.display='none'}
+function orderNow(){if(!cart.length){alert('Please add an item first.');return}let name=document.getElementById('customer').value.trim(),area=document.getElementById('area').value.trim(),size=document.getElementById('size').value;if(!name||!area){alert('Please enter your name and delivery area.');return}let lines=cart.map(x=>`${x.name} x ${x.qty} = ₹${x.price*x.qty}`).join('\n');let total=cart.reduce((s,x)=>s+x.price*x.qty,0);let msg=`Hi Brosfit! I want to place an order:\n\n${lines}\n\nTotal: ₹${total}\nSize: ${size}\nName: ${name}\nDelivery area: ${area}\n\nPlease confirm availability and delivery details.`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank')}
+document.getElementById('year').textContent=new Date().getFullYear();update();
+</script>
+</body></html>
