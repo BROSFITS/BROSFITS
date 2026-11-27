@@ -52,7 +52,20 @@ input,select{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;fon
  <div><div class="eyebrow">STYLE THAT MOVES WITH YOU</div><h1>OWN YOUR<br>EVERYDAY.</h1><p>Fresh everyday fits. Easy ordering. Discover your next favourite look with Brosfit.</p><a class="cta" href="#shop">SHOP COLLECTION&nbsp; ↓</a></div>
  <div class="hero-art"><div class="art-text">BROS FIT<small>BUILT FOR YOUR STYLE</small></div></div>
 </section>
+
 <section class="section" id="shop">
+ <div class="section-head">
+  <div>
+   <div class="eyebrow" style="color:#555">THE COLLECTION</div>
+   <h2>Shop the drop.</h2>
+  </div>
+  <div class="sub">Choose your style and order directly on WhatsApp.</div>
+ </div>
+ <div class="products" id="products">
+  <p>Loading BROSFIT collection...</p>
+ </div>
+</section>
+ 
  <div class="section-head"><div><div class="eyebrow" style="color:#555">THE COLLECTION</div><h2>Shop the drop.</h2></div><div class="sub">Choose your style and order directly on WhatsApp.</div></div>
  <div class="products">
   <article class="product"><div class="product-art"><span class="tag">BESTSELLER</span><span class="garment">👕</span></div><h3>Classic T-Shirt</h3><p>Everyday comfort · Sizes M, L, XL</p><div class="price-row"><span class="price">₹549
@@ -67,7 +80,7 @@ input,select{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;fon
 <div class="overlay" id="overlay"><div class="panel"><button class="close" onclick="hideCart()">×</button><h2>Your cart</h2><div id="items"></div><p><strong>Total: ₹<span id="grand">0</span></strong></p><label>Your name</label><input id="customer" placeholder="Enter your name"><label>Delivery area in Bengaluru</label><input id="area" placeholder="Your area / pincode"><label>Size</label><select id="size"><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select><button class="checkout" onclick="orderNow()">ORDER ON WHATSAPP</button><p class="sub">Your WhatsApp message will include your cart and details. Order is confirmed after the seller replies.</p></div></div>
 <script>
 const WHATSAPP_NUMBER="918123054316"; // Update this if your order number changes.
-let cart=[];
+let cart=[]parseCSv const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUCLei3sXfpnHBfygdg5nfgRYk6jgTJTElDAQudszi9lCJdMLP-2fp597Y_LSzYjNvGpiRMMDDWyhS/pub?gid=0&single=true&output=csv";
 function add(name,price){let found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,qty:1});update();document.querySelector('.cartbar').textContent=`CART (${cart.reduce((s,x)=>s+x.qty,0)}) · ₹${cart.reduce((s,x)=>s+x.price*x.qty,0)}`;}
 function update(){let count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById('count').textContent=count;document.getElementById('total').textContent=total;document.getElementById('grand').textContent=total;document.getElementById('items').innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span>${x.name} × ${x.qty}</span><strong>₹${x.price*x.qty}</strong></div>`).join(''):'<p>Your cart is empty.</p>';}
 function showCart(){document.getElementById('overlay').style.display='flex';update()}function hideCart(){document.getElementById('overlay').style.display='none'}
