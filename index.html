@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,9 +26,10 @@ header a{color:#fff;text-decoration:none}
 .garment{font-size:75px}
 .product h3{font-size:20px;margin-bottom:8px}
 .product p{color:#aaa;font-size:14px;min-height:35px}
-.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:17px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:17px;gap:8px}
 .price{font-size:21px;color:#d6b56d;font-weight:bold}
 .add{background:#d6b56d;color:#111;border:0;padding:11px 16px;font-weight:bold;cursor:pointer}
+.product-size{width:100%;padding:10px;margin-top:12px;background:#292929;color:white;border:1px solid #555;border-radius:4px}
 .about{background:#151515;text-align:center}
 .about p{color:#aaa;line-height:1.8;max-width:650px;margin:15px auto}
 footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
@@ -37,9 +37,15 @@ footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
 .overlay{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:15px}
 .cartbox{background:#171717;border:1px solid #d6b56d;padding:25px;width:100%;max-width:430px;max-height:90vh;overflow:auto;border-radius:8px}
 .cartbox h2{color:#d6b56d;margin-bottom:18px}
-.cartline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333}
+.cartline{padding:12px 0;border-bottom:1px solid #333}
+.cartline-top{display:flex;justify-content:space-between;gap:10px}
+.cartline-name{font-weight:bold}
+.cartline-size{color:#aaa;font-size:13px;margin-top:5px}
+.cart-actions{display:flex;align-items:center;gap:9px;margin-top:10px}
+.qty-btn{background:#333;color:white;border:0;width:30px;height:30px;border-radius:4px;font-size:18px;cursor:pointer}
+.remove-btn{background:#572323;color:white;border:0;padding:8px 10px;border-radius:4px;cursor:pointer;margin-left:auto}
 .cartbox label{display:block;margin-top:15px;margin-bottom:6px;color:#ccc}
-.cartbox input,.cartbox select{width:100%;padding:12px;background:#292929;color:white;border:1px solid #555;border-radius:4px}
+.cartbox input{width:100%;padding:12px;background:#292929;color:white;border:1px solid #555;border-radius:4px}
 .cartbuttons{display:flex;gap:10px;margin-top:20px}
 .cartbuttons button{flex:1;padding:13px;border:0;cursor:pointer;font-weight:bold}
 .close{background:#444;color:#fff}
@@ -95,13 +101,6 @@ footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
   <label>Delivery area</label>
   <input id="area" placeholder="Enter your Bengaluru area">
 
-  <label>Select size</label>
-  <select id="size">
-   <option value="M">M</option>
-   <option value="L">L</option>
-   <option value="XL">XL</option>
-  </select>
-
   <div class="cartbuttons">
    <button class="close" onclick="hideCart()">CLOSE</button>
    <button class="checkout" onclick="orderNow()">ORDER ON WHATSAPP</button>
@@ -114,6 +113,7 @@ const WHATSAPP_NUMBER="918123054316";
 
 const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQUCLei3sXfpnHBfygdg5nfgRYk6jgTJTElDAQudszi9lCJdMLP-2fp597Y_LSzYjNvGpiRMMDDWyhS/pub?gid=0&single=true&output=csv";
 
+const SIZES=["S","M","L","XL","XXL"];
 let cart=[];
 
 function parseCSV(text){
@@ -178,10 +178,10 @@ async function loadProducts(){
 
   if(!products.length)throw new Error('No products found');
 
-  container.innerHTML=products.map(item=>{
+  container.innerHTML=products.map((item,index)=>{
    const name=escapeHTML(item['product name']);
    const category=escapeHTML(item.category||'Brosfit Collection');
-   const description=escapeHTML(item.description||category+' · Sizes M, L, XL');
+   const description=escapeHTML(item.description||category+' · Sizes S, M, L, XL, XXL');
    const price=Number(String(item.price).replace(/[₹,\s]/g,''));
    const image=(item['image url']||'').trim();
 
@@ -198,12 +198,15 @@ async function loadProducts(){
     /jean|cargo|pant/i.test(category)?'👖':'👕';
 
    return `
-    <article class="product">
+    <article class="product" data-index="${index}">
      <div class="product-art">
       ${imageHTML||'<span class="garment">'+emoji+'</span>'}
      </div>
      <h3>${name}</h3>
      <p>${description}</p>
+     <select class="product-size" aria-label="Choose size for ${name}">
+      ${SIZES.map(size=>`<option value="${size}">${size}</option>`).join('')}
+     </select>
      <div class="price-row">
       <span class="price">₹${price}</span>
       <button class="add" type="button">ADD +</button>
@@ -215,7 +218,8 @@ async function loadProducts(){
    card.querySelector('.add').addEventListener('click',()=>{
     const item=products[index];
     const price=Number(String(item.price).replace(/[₹,\s]/g,''));
-    add(item['product name'],price);
+    const size=card.querySelector('.product-size').value;
+    add(item['product name'],price,size);
    });
   });
 
@@ -224,10 +228,22 @@ async function loadProducts(){
  }
 }
 
-function add(name,price){
- let found=cart.find(x=>x.name===name);
+function add(name,price,size){
+ let found=cart.find(x=>x.name===name&&x.size===size);
  if(found)found.qty++;
- else cart.push({name,price,qty:1});
+ else cart.push({name,price,size,qty:1});
+ update();
+}
+
+function changeQty(index,amount){
+ if(!cart[index])return;
+ cart[index].qty+=amount;
+ if(cart[index].qty<=0)cart.splice(index,1);
+ update();
+}
+
+function removeItem(index){
+ cart.splice(index,1);
  update();
 }
 
@@ -240,10 +256,19 @@ function update(){
  document.getElementById('grand').textContent=total;
 
  document.getElementById('items').innerHTML=cart.length?
- cart.map(x=>`
+ cart.map((x,index)=>`
   <div class="cartline">
-   <span>${escapeHTML(x.name)} × ${x.qty}</span>
-   <strong>₹${x.price*x.qty}</strong>
+   <div class="cartline-top">
+    <span class="cartline-name">${escapeHTML(x.name)}</span>
+    <strong>₹${x.price*x.qty}</strong>
+   </div>
+   <div class="cartline-size">Size: ${escapeHTML(x.size)}</div>
+   <div class="cart-actions">
+    <button class="qty-btn" onclick="changeQty(${index},-1)" aria-label="Decrease quantity">−</button>
+    <span>${x.qty}</span>
+    <button class="qty-btn" onclick="changeQty(${index},1)" aria-label="Increase quantity">+</button>
+    <button class="remove-btn" onclick="removeItem(${index})">REMOVE</button>
+   </div>
   </div>
  `).join(''):'<p>Your cart is empty.</p>';
 }
@@ -265,7 +290,6 @@ function orderNow(){
 
  const name=document.getElementById('customer').value.trim();
  const area=document.getElementById('area').value.trim();
- const size=document.getElementById('size').value;
 
  if(!name||!area){
   alert('Please enter your name and delivery area.');
@@ -273,7 +297,7 @@ function orderNow(){
  }
 
  const lines=cart.map(x=>
-  `${x.name} x ${x.qty} = ₹${x.price*x.qty}`
+  `${x.name} | Size: ${x.size} | Qty: ${x.qty} = ₹${x.price*x.qty}`
  ).join('\n');
 
  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
@@ -283,7 +307,6 @@ function orderNow(){
 ${lines}
 
 Total: ₹${total}
-Size: ${size}
 Name: ${name}
 Delivery area: ${area}
 
