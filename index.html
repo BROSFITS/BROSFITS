@@ -1,12 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BROSFIT | Wear More. Feel Stronger.</title>
-<meta name="description" content="Shop BROSFIT online for stylish men's clothing, T-shirts and everyday fashion. Discover your style with BROSFIT. Delivering in Bengaluru.">
-<link rel="icon" type="image/png" href="./favicon.png?v=3">
-<link rel="apple-touch-icon" href="./favicon.png?v=3">
+<meta name="description" content="Shop BROSFIT online. Stylish men's clothing delivered in Bengaluru.">
+<link rel="icon" type="image/png" href="./favicon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#090909;color:#fff}
@@ -36,8 +36,8 @@ header a{color:#fff;text-decoration:none}
 .about p{color:#aaa;line-height:1.8;max-width:650px;margin:15px auto}
 footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
 .cartbar{position:fixed;bottom:15px;right:15px;background:#d6b56d;color:#111;padding:15px 22px;border:0;border-radius:30px;font-weight:bold;cursor:pointer;z-index:5}
-.overlay{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:15px}
-.cartbox{background:#171717;border:1px solid #d6b56d;padding:25px;width:100%;max-width:430px;max-height:90vh;overflow:auto;border-radius:8px}
+.overlay{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:12px}
+.cartbox{background:#171717;border:1px solid #d6b56d;padding:22px;width:100%;max-width:450px;max-height:94vh;overflow:auto;border-radius:8px}
 .cartbox h2{color:#d6b56d;margin-bottom:18px}
 .cartline{padding:12px 0;border-bottom:1px solid #333}
 .cartline-top{display:flex;justify-content:space-between;gap:10px}
@@ -46,17 +46,19 @@ footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
 .cart-actions{display:flex;align-items:center;gap:9px;margin-top:10px}
 .qty-btn{background:#333;color:white;border:0;width:30px;height:30px;border-radius:4px;font-size:18px;cursor:pointer}
 .remove-btn{background:#572323;color:white;border:0;padding:8px 10px;border-radius:4px;cursor:pointer;margin-left:auto}
-.cartbox label{display:block;margin-top:15px;margin-bottom:6px;color:#ccc}
+.cartbox label{display:block;margin-top:14px;margin-bottom:6px;color:#ccc}
 .cartbox input{width:100%;padding:12px;background:#292929;color:white;border:1px solid #555;border-radius:4px}
+.payment-option{display:flex;align-items:center;gap:9px;margin-top:12px;color:#fff}
+.payment-option input{width:auto}
 .cartbuttons{display:flex;gap:10px;margin-top:20px}
 .cartbuttons button{flex:1;padding:13px;border:0;cursor:pointer;font-weight:bold}
 .close{background:#444;color:#fff}
 .checkout{background:#d6b56d;color:#111}
-#total{color:#d6b56d}
+#grand{color:#d6b56d}
+.note{font-size:12px;color:#aaa;line-height:1.5;margin-top:12px}
 @media(max-width:500px){header{padding:18px 5%}.section{padding:45px 5%}.hero{padding:65px 5%}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -72,7 +74,7 @@ footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
 
 <section class="section" id="shop">
  <h2>Shop the collection.</h2>
- <p class="sub">Choose your style and order directly on WhatsApp.</p>
+ <p class="sub">Choose your style and order directly from BROSFIT.</p>
  <div class="products" id="products">
   <p>Loading BROSFIT collection...</p>
  </div>
@@ -95,54 +97,60 @@ footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
   <h2>Your BROSFIT Cart</h2>
   <div id="items">Your cart is empty.</div>
 
-  <p style="margin-top:18px">Total: ₹<strong id="grand">0</strong></p>
+  <p style="margin-top:18px">Product total: ₹<strong id="grand">0</strong></p>
+  <p class="note">Delivery charges, if any, will be confirmed by BROSFIT before dispatch.</p>
 
-  <label>Your name</label>
-  <input id="customer" placeholder="Enter your name">
+  <label for="customer">Your full name</label>
+  <input id="customer" placeholder="Enter your name" autocomplete="name">
 
-  <label>Delivery area</label>
-  <input id="area" placeholder="Enter your Bengaluru area">
+  <label for="mobile">Mobile number</label>
+  <input id="mobile" type="tel" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel">
+
+  <label for="address">Full delivery address</label>
+  <input id="address" placeholder="House number, street, area, Bengaluru" autocomplete="street-address">
+
+  <label>Choose payment method</label>
+  <label class="payment-option">
+   <input type="radio" name="payment" value="COD" checked>
+   Cash on Delivery (COD)
+  </label>
+  <label class="payment-option">
+   <input type="radio" name="payment" value="UPI">
+   UPI – Google Pay / PhonePe / Paytm
+  </label>
+
+  <p class="note">UPI payments are subject to manual verification. Please do not share your UPI PIN or OTP with anyone.</p>
 
   <div class="cartbuttons">
    <button class="close" onclick="hideCart()">CLOSE</button>
-   <button class="checkout" onclick="orderNow()">ORDER ON WHATSAPP</button>
+   <button class="checkout" id="placeOrder" onclick="orderNow()">PLACE ORDER</button>
   </div>
+  <p class="note" id="orderMessage"></p>
  </div>
 </div>
 
 <script>
-const WHATSAPP_NUMBER="918123054316";
-
-const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQUCLei3sXfpnHBfygdg5nfgRYk6jgTJTElDAQudszi9lCJdMLP-2fp597Y_LSzYjNvGpiRMMDDWyhS/pub?gid=0&single=true&output=csv";
-
+const ORDER_API="https://script.google.com/macros/s/AKfycbxFOS4GCTiOIATN4DphQbonjUrGg9OeANp5m8io_jHB2NTiTM_crNmvui4ysPt81r8A/exec";
+const UPI_ID="brosfit@nyes";
+const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQUCLei3sXfpnHBfygdg5nfgRYk6jgTJTElDAQudszi9lCJdMLP-2fp597Y_LSzYjNvGpiRMMDDWyhW/pub?gid=0&single=true&output=csv";
 const SIZES=["S","M","L","XL","XXL"];
 let cart=[];
+let orderSending=false;
 
 function parseCSV(text){
  const rows=[];
  let row=[],cell='',quoted=false;
-
  for(let i=0;i<text.length;i++){
   const ch=text[i],next=text[i+1];
-
-  if(ch==='"'&&quoted&&next==='"'){
-   cell+='"';i++;
-  }else if(ch==='"'){
-   quoted=!quoted;
-  }else if(ch===','&&!quoted){
-   row.push(cell);cell='';
-  }else if((ch==='\n'||ch==='\r')&&!quoted){
+  if(ch==='"'&&quoted&&next==='"'){cell+='"';i++}
+  else if(ch==='"'){quoted=!quoted}
+  else if(ch===','&&!quoted){row.push(cell);cell=''}
+  else if((ch==='\n'||ch==='\r')&&!quoted){
    if(ch==='\r'&&next==='\n')i++;
-   row.push(cell);rows.push(row);
-   row=[];cell='';
-  }else{
-   cell+=ch;
-  }
+   row.push(cell);rows.push(row);row=[];cell='';
+  }else{cell+=ch}
  }
-
- if(cell.length||row.length){
-  row.push(cell);rows.push(row);
- }
+ if(cell.length||row.length){row.push(cell);rows.push(row)}
  return rows;
 }
 
@@ -155,29 +163,20 @@ function escapeHTML(value){
 
 async function loadProducts(){
  const container=document.getElementById('products');
-
  try{
   const response=await fetch(SHEET_CSV_URL);
   if(!response.ok)throw new Error('Sheet unavailable');
-
   const rows=parseCSV(await response.text());
-  const headers=rows.shift().map(h=>
-   h.replace(/^\uFEFF/,'').trim().toLowerCase()
-  );
-
+  const headers=rows.shift().map(h=>h.replace(/^\uFEFF/,'').trim().toLowerCase());
   const products=rows.map(row=>{
    const item={};
-   headers.forEach((header,i)=>{
-    item[header]=(row[i]||'').trim();
-   });
+   headers.forEach((header,i)=>item[header]=(row[i]||'').trim());
    return item;
   }).filter(item=>{
    const price=Number(String(item.price||'').replace(/[₹,\s]/g,''));
    const available=(item.available||'yes').toLowerCase();
-   return item['product name']&&price>0&&
-    ['yes','true','available','1'].includes(available);
+   return item['product name']&&price>0&&['yes','true','available','1'].includes(available);
   });
-
   if(!products.length)throw new Error('No products found');
 
   container.innerHTML=products.map((item,index)=>{
@@ -186,7 +185,6 @@ async function loadProducts(){
    const description=escapeHTML(item.description||category+' · Sizes S, M, L, XL, XXL');
    const price=Number(String(item.price).replace(/[₹,\s]/g,''));
    const image=(item['image url']||'').trim();
-
    let imageHTML='';
    try{
     const url=new URL(image);
@@ -194,16 +192,10 @@ async function loadProducts(){
      imageHTML='<img src="'+escapeHTML(image)+'" alt="'+name+'">';
     }
    }catch(e){}
-
-   const emoji=/hoodie/i.test(category)?'🧥':
-    /shirt/i.test(category)?'👔':
-    /jean|cargo|pant/i.test(category)?'👖':'👕';
-
+   const emoji=/hoodie/i.test(category)?'🧥':/shirt/i.test(category)?'👔':/jean|cargo|pant/i.test(category)?'👖':'👕';
    return `
-    <article class="product" data-index="${index}">
-     <div class="product-art">
-      ${imageHTML||'<span class="garment">'+emoji+'</span>'}
-     </div>
+    <article class="product">
+     <div class="product-art">${imageHTML||'<span class="garment">'+emoji+'</span>'}</div>
      <h3>${name}</h3>
      <p>${description}</p>
      <select class="product-size" aria-label="Choose size for ${name}">
@@ -220,18 +212,16 @@ async function loadProducts(){
    card.querySelector('.add').addEventListener('click',()=>{
     const item=products[index];
     const price=Number(String(item.price).replace(/[₹,\s]/g,''));
-    const size=card.querySelector('.product-size').value;
-    add(item['product name'],price,size);
+    add(item['product name'],price,card.querySelector('.product-size').value);
    });
   });
-
  }catch(error){
   container.innerHTML='<p>Unable to load products. Please refresh the page or check the published Google Sheet.</p>';
  }
 }
 
 function add(name,price,size){
- let found=cart.find(x=>x.name===name&&x.size===size);
+ const found=cart.find(x=>x.name===name&&x.size===size);
  if(found)found.qty++;
  else cart.push({name,price,size,qty:1});
  update();
@@ -244,19 +234,14 @@ function changeQty(index,amount){
  update();
 }
 
-function removeItem(index){
- cart.splice(index,1);
- update();
-}
+function removeItem(index){cart.splice(index,1);update()}
 
 function update(){
- let count=cart.reduce((s,x)=>s+x.qty,0);
- let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-
+ const count=cart.reduce((s,x)=>s+x.qty,0);
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
  document.getElementById('count').textContent=count;
  document.getElementById('total').textContent=total;
  document.getElementById('grand').textContent=total;
-
  document.getElementById('items').innerHTML=cart.length?
  cart.map((x,index)=>`
   <div class="cartline">
@@ -266,64 +251,93 @@ function update(){
    </div>
    <div class="cartline-size">Size: ${escapeHTML(x.size)}</div>
    <div class="cart-actions">
-    <button class="qty-btn" onclick="changeQty(${index},-1)" aria-label="Decrease quantity">−</button>
+    <button class="qty-btn" onclick="changeQty(${index},-1)">−</button>
     <span>${x.qty}</span>
-    <button class="qty-btn" onclick="changeQty(${index},1)" aria-label="Increase quantity">+</button>
+    <button class="qty-btn" onclick="changeQty(${index},1)">+</button>
     <button class="remove-btn" onclick="removeItem(${index})">REMOVE</button>
    </div>
-  </div>
- `).join(''):'<p>Your cart is empty.</p>';
+  </div>`).join(''):'<p>Your cart is empty.</p>';
 }
 
 function showCart(){
  document.getElementById('overlay').style.display='flex';
+ document.getElementById('orderMessage').textContent='';
  update();
 }
+function hideCart(){document.getElementById('overlay').style.display='none'}
 
-function hideCart(){
- document.getElementById('overlay').style.display='none';
-}
-
-function orderNow(){
- if(!cart.length){
-  alert('Please add an item first.');
-  return;
- }
+async function orderNow(){
+ if(orderSending)return;
+ if(!cart.length){alert('Please add an item first.');return}
 
  const name=document.getElementById('customer').value.trim();
- const area=document.getElementById('area').value.trim();
+ const mobile=document.getElementById('mobile').value.trim();
+ const address=document.getElementById('address').value.trim();
+ const paymentMethod=document.querySelector('input[name="payment"]:checked').value;
 
- if(!name||!area){
-  alert('Please enter your name and delivery area.');
+ if(!name||!mobile||!address){
+  alert('Please enter your name, mobile number and full delivery address.');
+  return;
+ }
+ if(!/^[6-9]\d{9}$/.test(mobile)){
+  alert('Please enter a valid 10-digit Indian mobile number.');
   return;
  }
 
- const lines=cart.map(x=>
-  `${x.name} | Size: ${x.size} | Qty: ${x.qty} = ₹${x.price*x.qty}`
- ).join('\n');
-
  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const order={
+  name:name,
+  mobile:mobile,
+  address:address,
+  paymentMethod:paymentMethod,
+  items:cart.map(x=>({
+   name:x.name,
+   price:x.price,
+   size:x.size,
+   qty:x.qty
+  }))
+ };
 
- const msg=`Hi Brosfit! I want to place an order:
+ const button=document.getElementById('placeOrder');
+ const message=document.getElementById('orderMessage');
+ orderSending=true;
+ button.disabled=true;
+ button.textContent='SENDING...';
+ message.textContent='Sending your order request. Please wait...';
 
-${lines}
+ try{
+  await fetch(ORDER_API,{
+   method:'POST',
+   mode:'no-cors',
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify(order)
+  });
 
-Total: ₹${total}
-Name: ${name}
-Delivery area: ${area}
+  if(paymentMethod==='UPI'){
+   const upiLink='upi://pay?pa='+encodeURIComponent(UPI_ID)+
+    '&pn='+encodeURIComponent('BROSFIT')+
+    '&am='+encodeURIComponent(total)+
+    '&cu=INR';
+   window.location.href=upiLink;
+  }
 
-Please confirm availability and delivery details.`;
-
- window.open(
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
-  '_blank'
- );
+  message.textContent='Your order request has been sent. Please wait for BROSFIT to confirm your order. UPI payment will remain pending until verified.';
+  cart=[];
+  update();
+  button.textContent='REQUEST SENT';
+  alert('Order request sent. BROSFIT will confirm your order. UPI payments require manual verification.');
+ }catch(error){
+  message.textContent='We could not send the request. Please check your internet connection and try again.';
+  button.disabled=false;
+  button.textContent='TRY AGAIN';
+ }finally{
+  orderSending=false;
+ }
 }
 
 document.getElementById('year').textContent=new Date().getFullYear();
 update();
 loadProducts();
 </script>
-
 </body>
 </html>
