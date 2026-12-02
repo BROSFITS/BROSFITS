@@ -416,6 +416,11 @@ async function orderNow(){
 
  const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
 
+ if(!Number.isFinite(total) || total<=0){
+  alert("The order total is invalid. Please check your cart.");
+  return;
+ }
+
  const order={
   customer:customer,
   mobile:mobile,
@@ -440,9 +445,10 @@ async function orderNow(){
  message.textContent="Submitting your order...";
 
  try{
-  await fetch(ORDER_API,{
+  const orderRequest=fetch(ORDER_API,{
    method:"POST",
    mode:"no-cors",
+   keepalive:true,
    headers:{
     "Content-Type":"text/plain;charset=utf-8"
    },
@@ -450,23 +456,34 @@ async function orderNow(){
   });
 
   if(payment==="UPI"){
-   const upiURL="upi://pay?pa="+encodeURIComponent(UPI_ID)
-    +"&pn="+encodeURIComponent("BROSFIT")
-    +"&am="+encodeURIComponent(total)
-    +"&cu=INR"
-    +"&tn="+encodeURIComponent("BROSFIT Order");
+   const transactionRef="BROSFIT"+Date.now();
 
-   message.textContent="Your payment app will open. Complete payment and contact BROSFIT to confirm your order.";
+   const upiURL="upi://pay"
+    +"?pa="+encodeURIComponent(UPI_ID)
+    +"&pn="+encodeURIComponent("BROSFIT")
+    +"&am="+encodeURIComponent(total.toFixed(2))
+    +"&cu=INR"
+    +"&tn="+encodeURIComponent("BROSFIT Order")
+    +"&tr="+encodeURIComponent(transactionRef);
+
+   message.textContent="Opening your UPI app. Complete payment. Your order will be confirmed only after BROSFIT verifies the payment.";
+
    window.location.href=upiURL;
+
+   orderRequest.catch(error=>{
+    console.error("Order submission error:",error);
+   });
+
   }else{
-   message.textContent="Order request submitted. Please contact BROSFIT to confirm that it has been received.";
-   alert("Your order request has been submitted. Please contact BROSFIT to confirm receipt.");
+   await orderRequest;
+   message.textContent="Your COD order request has been sent. Please contact BROSFIT to confirm receipt.";
+   alert("Your COD order request has been submitted. Please contact BROSFIT to confirm receipt.");
   }
 
  }catch(error){
   console.error("Order submission error:",error);
-  message.textContent="Could not submit the order. Please try again or contact BROSFIT.";
-  alert("Order submission failed. Please try again.");
+  message.textContent="Could not start the order request. Please try again or contact BROSFIT.";
+  alert("Order submission could not be started. Please try again.");
  }finally{
   orderSending=false;
   button.disabled=false;
