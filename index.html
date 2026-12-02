@@ -11,7 +11,12 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#090909;color:#fff}
 header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.logo{font-size:30px;font-weight:900;letter-spacing:3px;color:#d6b56d}
+.logo img{
+  height:65px;
+  width:auto;
+  display:block;
+  object-fit:contain;
+}
 header a{color:#fff;text-decoration:none}
 .hero{padding:85px 7%;background:linear-gradient(120deg,#171717,#050505);text-align:center}
 .hero h1{font-size:clamp(42px,8vw,78px);letter-spacing:3px}
@@ -67,7 +72,9 @@ footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929}
 <body>
 
 <header>
- <div class="logo">BROSFIT</div>
+<div class="logo">
+  <img src="brosfit-logo.png" alt="BROSFIT Logo">
+</div>
  <a href="#shop">SHOP NOW</a>
 </header>
 
